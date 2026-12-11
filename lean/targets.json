@@ -24,6 +24,30 @@
           "value": "这项猜想研究这些指定的复根在向后递推时会出现多少次，以及它们可能具有何种重数。范围涵盖多项式非零的所有负下标。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two is included. The zero polynomial is excluded, both endpoints of the integer parameter range are included, and the first backward recurrence step follows immediately after the displayed initial block.",
+        "correspondence": {
+          "conclusion": "For each order the set of qualifying indices is finite. For every qualifying index, integer parameter and complex root, the derivative of the polynomial at that root is nonzero.",
+          "correspondence": "The initial block and recurrence reindex exactly. Finiteness of pairs at fixed order equals finiteness of their first coordinates, and derivative nonvanishing at a root of a nonzero complex polynomial expresses multiplicity one.",
+          "definitions": "Section One gives the initial values and the backward recurrence. With the history index equal to one minus the polynomial index, each update reads entries already calculated and stores the new polynomial.",
+          "hypotheses": "The order is at least two and the polynomial has a negative integer index and is nonzero. The positive integer parameter lies from two through the order plus one inclusive. The complex point satisfies the power equation and vanishing on evaluation.",
+          "reviewer": "site-review-x1XHhHKbSsTdpxWW04huPQEI17LAHpSUu83CoYl96ks",
+          "scope": "The preceding factorization supplies examples within its stated range. The new paragraph covers all negative indices meeting the root conditions and directly attributes both assertions to Mane.",
+          "source_statement": "In the paragraph following Equation Six dot Four on page nineteen, Mane gives separate numerical assertions about finiteness at fixed order and multiplicity one of every root in the specified family."
+        },
+        "dependencies": "The frozen proposition uses Mathlib for natural-number recursion, finite sums and sets, and the operations on complex polynomials. The definition and both assertions are contained in the frozen target.",
+        "domains": "The order and positive integer parameter can be represented by natural numbers under their stated bounds. Polynomial indices range over the integers. Roots and coefficients in the target are complex.",
+        "evidence": {
+          "audit_sha256": "b3baf3091650e6ad4b33d56c7410a4bce293ee612a96a720e9d078493f6a7ec0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce02c2638b9abe207a2ddac08b57237c425caa79e31b06448bee60fa1e50fc45"
+        },
+        "nonvacuity": "The factorization in item five following Equation Three dot Two gives a qualifying root of a nonzero polynomial at twice the negative of every allowed order, with integer parameter two.",
+        "preparer": "site-publication-000528e93e6e02f7f73b7c2835c020846a3babbf",
+        "reviewer": "site-review-x1XHhHKbSsTdpxWW04huPQEI17LAHpSUu83CoYl96ks",
+        "source_sha256": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1",
+        "target_digest": "57e0b3d5aca86a73d34b9df63d7fb2301c08d65f091090fcf3366d3d8201de55"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "000528e93e6e02f7f73b7c2835c020846a3babbf",
         "sha256": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57e0b3d5aca86a73d34b9df63d7fb2301c08d65f091090fcf3366d3d8201de55"
     }
   }
