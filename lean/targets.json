@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224551-8B8C-ManeNegativeIndexFibonacciRootFinitenessAndSimplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 2$, consider all integers $n<0$ for which $F_{n,k}$ is a nonzero polynomial and there exist an integer $j$ and a complex number $z$ satisfying\n$$\n2\\le j\\le k+1,\\qquad z^k=-j,\\qquad F_{n,k}(z)=0.\n$$\nIs this set of indices finite for every $k$? For every such $k,n,j,z$, is $z$ a simple root of $F_{n,k}$, equivalently $F'_{n,k}(z)\\ne 0$?",
+          "title": "Mane’s conjecture on finite occurrence and simplicity of specified negative-index Fibonacci polynomial roots",
+          "value": "The conjecture concerns how often these specified complex roots occur in the backward sequence and what multiplicities they can have. Its scope includes every negative index with a nonzero polynomial."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，考虑所有满足以下条件的负整数 $n$。多项式 $F_{n,k}$ 非零，且存在整数 $j$ 和复数 $z$ 使得\n$$\n2\\le j\\le k+1,\\qquad z^k=-j,\\qquad F_{n,k}(z)=0.\n$$\n对每个 $k$，上述指标集合是否有限？对每组这样的 $k,n,j,z$，$z$ 是否为 $F_{n,k}$ 的单根，亦即是否有 $F'_{n,k}(z)\\ne 0$？",
+          "title": "Mane 关于负下标斐波那契多项式特定根的有限出现与单根猜想",
+          "value": "这项猜想研究这些指定的复根在向后递推时会出现多少次，以及它们可能具有何种重数。范围涵盖多项式非零的所有负下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. R. Mane"
+        ],
+        "locator": "Section Six, the paragraph immediately following Equation Six dot Four, printed page nineteen.",
+        "path": "README.md",
+        "prior_credit": "Mane states the two numerical observations in the fourth version of the preprint and gives the backward recurrence in Section One. He credits Verner E. Hoggatt Jr. and Marjorie Bicknell for the polynomial recurrence and the classical positive-index Fibonacci root formula.",
+        "revision": "000528e93e6e02f7f73b7c2835c020846a3babbf",
+        "sha256": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1"
+      },
+      "state": "preparing",
+      "target_digest": "57e0b3d5aca86a73d34b9df63d7fb2301c08d65f091090fcf3366d3d8201de55"
+    }
+  }
 }
