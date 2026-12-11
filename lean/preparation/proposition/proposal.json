@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 2$ be an integer. Mane’s polynomials are initialized by $F_{1,k}(X)=1$ and $F_{n,k}(X)=0$ for $-(k-2)\\le n\\le 0$. Extend them to lower indices by",
+      "id": "initial-values",
+      "lean_fragment": "  ∀ k : ℕ, 2 ≤ k →\n    let history : ℕ → ℕ → Polynomial ℂ :=\n      Nat.rec (motive := fun _ => ℕ → Polynomial ℂ)\n        (fun _ => 0)\n        (fun m earlier i =>\n          if i = m then\n            if m = 0 then 1\n            else if m < k then 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k\\ge 2$ be an integer. Mane’s polynomials are initialized by $F_{1,k}(X)=1$ and $F_{n,k}(X)=0$ for $-(k-2)\\le n\\le 0$. Extend them to lower indices by\n$$\nF_{n,k}(X)=F_{n+k,k}(X)-\\sum_{\\ell=1}^{k-1}X^\\ell F_{n+\\ell,k}(X),\\qquad n\\le 1-k.\n$$\nConsider their roots over $\\mathbb C$.",
+      "id": "backward-recurrence",
+      "lean_fragment": "            else\n              earlier (m - k) -\n                Finset.sum (Finset.range (k - 1)) (fun j =>\n                  Polynomial.X ^ (j + 1) * earlier (m - (j + 1)))\n          else earlier i)\n    let polynomial : ℤ → Polynomial ℂ := fun n =>\n      let m := (1 - n).toNat\n      history (m + 1) m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 2$, consider all integers $n<0$ for which $F_{n,k}$ is a nonzero polynomial and there exist an integer $j$ and a complex number $z$ satisfying\n$$\n2\\le j\\le k+1,\\qquad z^k=-j,\\qquad F_{n,k}(z)=0.\n$$",
+      "id": "qualifying-indices",
+      "lean_fragment": "    Set.Finite {n : ℤ | n < 0 ∧ polynomial n ≠ 0 ∧\n      ∃ j : ℕ, 2 ≤ j ∧ j ≤ k + 1 ∧\n        ∃ z : ℂ, z ^ k = -(j : ℂ) ∧ (polynomial n).eval z = 0} ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 2$, consider all integers $n<0$ for which $F_{n,k}$ is a nonzero polynomial and there exist an integer $j$ and a complex number $z$ satisfying\n$$\n2\\le j\\le k+1,\\qquad z^k=-j,\\qquad F_{n,k}(z)=0.\n$$\nIs this set of indices finite for every $k$? For every such $k,n,j,z$, is $z$ a simple root of $F_{n,k}$, equivalently $F'_{n,k}(z)\\ne 0$?",
+      "id": "finite-occurrence",
+      "lean_fragment": "    Set.Finite {n : ℤ | n < 0 ∧ polynomial n ≠ 0 ∧\n      ∃ j : ℕ, 2 ≤ j ∧ j ≤ k + 1 ∧\n        ∃ z : ℂ, z ^ k = -(j : ℂ) ∧ (polynomial n).eval z = 0} ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is this set of indices finite for every $k$? For every such $k,n,j,z$, is $z$ a simple root of $F_{n,k}$, equivalently $F'_{n,k}(z)\\ne 0$?",
+      "id": "simple-roots",
+      "lean_fragment": "    (∀ (n : ℤ) (j : ℕ) (z : ℂ),\n      n < 0 → polynomial n ≠ 0 → 2 ≤ j → j ≤ k + 1 →\n      z ^ k = -(j : ℂ) → (polynomial n).eval z = 0 →\n      (polynomial n).derivative.eval z ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-000528e93e6e02f7f73b7c2835c020846a3babbf",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts two claims for each integer order of at least two. The negative indices of nonzero polynomials having a root whose power of that order equals the negative of an integer between two and the order plus one form a finite set. Every qualifying root has multiplicity one.",
+      "credit": "S. R. Mane states both numerical conjectures in the fourth version of his preprint. He credits Verner E. Hoggatt Jr. and Marjorie Bicknell for the generalized polynomial recurrence and the classical positive-index root formula.",
+      "motivation": "The factorization in Section Six gives specified roots at some negative indices. Mane then asks how often the same family of roots occurs throughout the backward sequence and whether every occurrence has multiplicity one.",
+      "statement": "For each integer $k\\ge 2$, consider all integers $n<0$ for which $F_{n,k}$ is a nonzero polynomial and there exist an integer $j$ and a complex number $z$ satisfying\n$$\n2\\le j\\le k+1,\\qquad z^k=-j,\\qquad F_{n,k}(z)=0.\n$$\nIs this set of indices finite for every $k$? For every such $k,n,j,z$, is $z$ a simple root of $F_{n,k}$, equivalently $F'_{n,k}(z)\\ne 0$?",
+      "title": "Mane’s conjecture on finite occurrence and simplicity of specified negative-index Fibonacci polynomial roots"
+    },
+    "zh": {
+      "contribution": "冻结目标合取两个断言。对每个至少为二的整数阶数，考察非零多项式的所有负下标。若它有一个复根，其相应阶次幂等于某个从二到阶数加一的整数的相反数，则计入该下标。第一个断言是这些下标组成有限集，第二个断言是每个满足条件的根的重数均为一。",
+      "credit": "S. R. Mane 在预印本第四版中提出两项数值猜想。论文将广义多项式的递推和经典正下标根公式分别归功于 Verner E. Hoggatt Jr. 与 Marjorie Bicknell 的两篇合著。",
+      "motivation": "第六节的因式分解给出了指定复根出现的一些负下标。Mane 接着考察整条向后递推序列中，这类根会出现于多少个下标，以及每次出现时重数是否为一。",
+      "statement": "对每个整数 $k\\ge 2$，考虑所有满足以下条件的负整数 $n$。多项式 $F_{n,k}$ 非零，且存在整数 $j$ 和复数 $z$ 使得\n$$\n2\\le j\\le k+1,\\qquad z^k=-j,\\qquad F_{n,k}(z)=0.\n$$\n对每个 $k$，上述指标集合是否有限？对每组这样的 $k,n,j,z$，$z$ 是否为 $F_{n,k}$ 的单根，亦即是否有 $F'_{n,k}(z)\\ne 0$？",
+      "title": "Mane 关于负下标斐波那契多项式特定根的有限出现与单根猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224551-8B8C-ManeNegativeIndexFibonacciRootFinitenessAndSimplicity",
+  "review_scope": {
+    "boundary_cases": "Order two is included. The zero polynomial is excluded, both endpoints of the integer parameter range are included, and the first backward recurrence step follows immediately after the displayed initial block.",
+    "correspondence": {
+      "conclusion": "For each order the set of qualifying indices is finite. For every qualifying index, integer parameter and complex root, the derivative of the polynomial at that root is nonzero.",
+      "correspondence": "The initial block and recurrence reindex exactly. Finiteness of pairs at fixed order equals finiteness of their first coordinates, and derivative nonvanishing at a root of a nonzero complex polynomial expresses multiplicity one.",
+      "definitions": "Section One gives the initial values and the backward recurrence. With the history index equal to one minus the polynomial index, each update reads entries already calculated and stores the new polynomial.",
+      "hypotheses": "The order is at least two and the polynomial has a negative integer index and is nonzero. The positive integer parameter lies from two through the order plus one inclusive. The complex point satisfies the power equation and vanishing on evaluation.",
+      "reviewer": "site-review-x1XHhHKbSsTdpxWW04huPQEI17LAHpSUu83CoYl96ks",
+      "scope": "The preceding factorization supplies examples within its stated range. The new paragraph covers all negative indices meeting the root conditions and directly attributes both assertions to Mane.",
+      "source_statement": "In the paragraph following Equation Six dot Four on page nineteen, Mane gives separate numerical assertions about finiteness at fixed order and multiplicity one of every root in the specified family."
+    },
+    "dependencies": "The frozen proposition uses Mathlib for natural-number recursion, finite sums and sets, and the operations on complex polynomials. The definition and both assertions are contained in the frozen target.",
+    "domains": "The order and positive integer parameter can be represented by natural numbers under their stated bounds. Polynomial indices range over the integers. Roots and coefficients in the target are complex.",
+    "nonvacuity": "The factorization in item five following Equation Three dot Two gives a qualifying root of a nonzero polynomial at twice the negative of every allowed order, with integer parameter two.",
+    "preparer": "site-publication-000528e93e6e02f7f73b7c2835c020846a3babbf",
+    "reviewer": "site-review-x1XHhHKbSsTdpxWW04huPQEI17LAHpSUu83CoYl96ks",
+    "source_sha256": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1",
+    "target_digest": "57e0b3d5aca86a73d34b9df63d7fb2301c08d65f091090fcf3366d3d8201de55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. R. Mane"
+    ],
+    "locator": "Section Six, the paragraph immediately following Equation Six dot Four, printed page nineteen.",
+    "path": "README.md",
+    "prior_credit": "Mane states the two numerical observations in the fourth version of the preprint and gives the backward recurrence in Section One. He credits Verner E. Hoggatt Jr. and Marjorie Bicknell for the polynomial recurrence and the classical positive-index Fibonacci root formula.",
+    "revision": "000528e93e6e02f7f73b7c2835c020846a3babbf",
+    "sha256": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1"
+  },
+  "source_digest": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1",
+  "sources": {
+    "README.md": {
+      "sha256": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k →\n    let history : ℕ → ℕ → Polynomial ℂ :=\n      Nat.rec (motive := fun _ => ℕ → Polynomial ℂ)\n        (fun _ => 0)\n        (fun m earlier i =>\n          if i = m then\n            if m = 0 then 1\n            else if m < k then 0\n            else\n              earlier (m - k) -\n                Finset.sum (Finset.range (k - 1)) (fun j =>\n                  Polynomial.X ^ (j + 1) * earlier (m - (j + 1)))\n          else earlier i)\n    let polynomial : ℤ → Polynomial ℂ := fun n =>\n      let m := (1 - n).toNat\n      history (m + 1) m\n    Set.Finite {n : ℤ | n < 0 ∧ polynomial n ≠ 0 ∧\n      ∃ j : ℕ, 2 ≤ j ∧ j ≤ k + 1 ∧\n        ∃ z : ℂ, z ^ k = -(j : ℂ) ∧ (polynomial n).eval z = 0} ∧\n    (∀ (n : ℤ) (j : ℕ) (z : ℂ),\n      n < 0 → polynomial n ≠ 0 → 2 ≤ j → j ≤ k + 1 →\n      z ^ k = -(j : ℂ) → (polynomial n).eval z = 0 →\n      (polynomial n).derivative.eval z ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "57e0b3d5aca86a73d34b9df63d7fb2301c08d65f091090fcf3366d3d8201de55"
+  },
+  "target_id": "proposition"
+}

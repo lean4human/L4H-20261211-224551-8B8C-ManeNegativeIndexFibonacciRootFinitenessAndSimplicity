@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order two, the initial block consists of polynomial indices one and zero. At index zero the applicable history index is one.",
+      "clause": "initial-values",
+      "conclusion": "The update sets the history entry at zero to the constant one and makes all positive entries below the order the zero polynomial.",
+      "definitions": "The value at polynomial index one is history index zero. The polynomial indices from two minus the order through zero give history indices from one through the order minus one.",
+      "dependencies": "The history uses natural-number recursion and polynomials over the complex numbers. The integer coefficients zero and one embed without change.",
+      "hypotheses": "The order bound makes the history entry zero distinct from each of the positive history entries in the initial block.",
+      "nonvacuity": "The initial block contains a constant one and at least one zero polynomial for every admissible order.",
+      "quantifiers": "Every integer order at least two has the prescribed initial block. Its integer polynomial indices are mapped into natural history indices.",
+      "scope_and_credit": "These initial values are stated by Mane in Section One of the fourth version alongside Equation One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the very first recurrence step, the smallest history index read is zero and the remaining entries read are inside the initial block.",
+      "clause": "backward-recurrence",
+      "conclusion": "The first earlier entry has coefficient one. The other entries are subtracted with the powers of the polynomial indeterminate from one through the order minus one.",
+      "definitions": "Under the change to history indices the successor arguments in the paper become the current entry minus the order or minus a summation exponent.",
+      "dependencies": "The natural range has one fewer element than the order. Raising the indeterminate to one plus each range index gives the paper’s summation exponents.",
+      "hypotheses": "Each recurrence step has history index at least the order. Hence the natural subtractions in the recurrence represent the indicated differences and refer to computed entries.",
+      "nonvacuity": "For order two the first recurrence step evaluates at polynomial index negative one and produces the constant one from the two prescribed seed entries.",
+      "quantifiers": "At each admissible order the backward rule is applied at every integer polynomial index at most one minus that order.",
+      "scope_and_credit": "This is Mane’s backward recurrence from Equation One dot Three, obtained by rearranging the forward convention credited to Hoggatt and Bicknell.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain excludes the zero polynomial and the index zero. Both parameter endpoints are admitted, and every permitted witness is nonzero.",
+      "clause": "qualifying-indices",
+      "conclusion": "A qualifying witness satisfies the complex power equation with the negative of the cast parameter and is a root of the indexed polynomial.",
+      "definitions": "A root is expressed by evaluating the nonzero complex polynomial at the witness and requiring the value to be zero.",
+      "dependencies": "The predicate uses polynomial evaluation and the standard coercion of natural numbers to complex numbers. The sign is applied after the coercion.",
+      "hypotheses": "The index is strictly negative, the polynomial is nonzero, and the integer parameter lies between two and one more than the order inclusive.",
+      "nonvacuity": "At the negative of twice the order the source derives a factor whose roots have order-power equal to negative two, and the polynomial is nonzero.",
+      "quantifiers": "At each fixed order, membership ranges over integer indices and requires an existential integer parameter followed by an existential complex witness.",
+      "scope_and_credit": "The root condition and its parameter interval come from the paragraph following Equation Six dot Four in the negative-index setting introduced on page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finiteness clause includes order two. It has no cutoff on the magnitude of the negative index and no divisibility restriction.",
+      "clause": "finite-occurrence",
+      "conclusion": "Set finiteness expresses the positive proposition asked by the first frozen question and permits a contribution proving its negation.",
+      "definitions": "For fixed order the source’s pairs correspond bijectively to their index coordinates. The Lean set uses exactly those coordinates.",
+      "dependencies": "The finite-set predicate refers to the polynomial built from the given recurrence. It needs no assumption of periodicity or a prior factorization.",
+      "hypotheses": "The set retains the negative-index condition, excludes identically zero polynomials, and requires an actual complex root in the stated family.",
+      "nonvacuity": "The factorization on page ten gives a qualifying index at every order, so the set whose finiteness is asked about always contains an element.",
+      "quantifiers": "The outer order is universal. Finiteness is asserted at each order separately for indices with at least one admissible integer parameter and root.",
+      "scope_and_credit": "This is the first numerical assertion in Mane’s paragraph following Equation Six dot Four. The preceding displayed equation addresses an explicit finite window of indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer parameter one and the complex root zero lie outside the family. A polynomial that vanishes identically supplies no instance of the assertion.",
+      "clause": "simple-roots",
+      "conclusion": "The last line asserts derivative nonvanishing, matching the second positive proposition in the frozen question.",
+      "definitions": "A root of a nonzero polynomial over the complex numbers has multiplicity one exactly when the formal derivative evaluates to a nonzero value there.",
+      "dependencies": "Polynomial derivative and evaluation over the complex numbers express the multiplicity test. The other conjunct is unnecessary as a hypothesis of this clause.",
+      "hypotheses": "The root must satisfy the negative-index and nonzero-polynomial hypotheses, the inclusive bounds on the parameter, the power equation and the vanishing equation.",
+      "nonvacuity": "At the negative of twice the order, the source gives qualifying simple roots because the binomial has nonzero derivative there and shares no root with the extra linear factor.",
+      "quantifiers": "The order, index, integer parameter and complex root are universally quantified in this clause, so every qualifying root is tested.",
+      "scope_and_credit": "Mane states this restricted simplicity assertion immediately after his finiteness assertion. The broader observation in item five of Remark Six dot Three concerns a larger root family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce02c2638b9abe207a2ddac08b57237c425caa79e31b06448bee60fa1e50fc45",
+  "repository": "lean4human/L4H-20261211-224551-8B8C-ManeNegativeIndexFibonacciRootFinitenessAndSimplicity",
+  "reviewer_operation": "site-review-x1XHhHKbSsTdpxWW04huPQEI17LAHpSUu83CoYl96ks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the order bound, initial polynomials, backward recurrence, and complex root domain of Mane’s setup. The paragraph immediately after Equation Six dot Four on printed page nineteen makes two positive numerical assertions for the specified negative-index roots. For a fixed order, projection onto the index identifies the paper’s qualifying pairs with the set in the first conjunct. The second conjunct requires derivative nonvanishing at every qualifying root. The preceding factorization provides examples, and the later observation about negative real roots at odd orders follows from the power equation. Both conjectural assertions in the cited paragraph are present.",
+  "source_digest": "59cf86e72aa96e82ffb8aa0a9ffb4214c4b2788f848f5768c426e92d8f9843c1",
+  "target_id": "proposition"
+}
